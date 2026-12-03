@@ -1,0 +1,9 @@
+/references/
+/outputs/
+
+# Local runtime
+*_backup
+__pycache__/
+*.py[cod]
+*.log
+/logs/

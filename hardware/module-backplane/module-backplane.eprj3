@@ -1,0 +1,72 @@
+{
+  "name": "MCI 845 Cluster Module",
+  "owner_uuid": "5df2ca3593a8410dbd99922c06753c26",
+  "creator_uuid": "5df2ca3593a8410dbd99922c06753c26",
+  "created_at": "2026-11-26 11:19:23",
+  "updated_at": "2026-11-26 11:19:23",
+  "modifier_uuid": "5df2ca3593a8410dbd99922c06753c26",
+  "content": "Stacked carrier for lw-sg802",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "4a89db0396274ddd",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "b9bd7155e4d0479c": {
+        "uuid": "b9bd7155e4d0479c",
+        "title": "Module",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "d0bdd7dd1d6a4954": {
+        "uuid": "d0bdd7dd1d6a4954",
+        "name": "Module",
+        "board": "",
+        "source": "",
+        "version": "1796209564446",
+        "updateTime": 1796209564446
+      }
+    },
+    "sheets": {
+      "4a89db0396274ddd": {
+        "uuid": "4a89db0396274ddd",
+        "title": "Coreboard",
+        "schematic_uuid": "d0bdd7dd1d6a4954",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796209564446",
+        "updateTime": 1796209564446
+      }
+    },
+    "pcbs": {
+      "7a12972b24714190": {
+        "uuid": "7a12972b24714190",
+        "title": "Backplane",
+        "board": "b9bd7155e4d0479c",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796286034440",
+        "updateTime": 1796286034440
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "5df2ca3593a8410dbd99922c06753c26"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "4a89db0396274ddd",
+    "settings": {}
+  }
+}
