@@ -10,33 +10,33 @@
 
 以下 U1 编号方向以散热片侧俯视模块为准。符号 R1 至 R3 对应下边从左到右的三组，R4 至 R6 对应上边从左到右的三组，R7、R8 对应左边从上到下的两组。横组从左向右、竖组从上向下计数，每组 8 针。焊盘按组连续编号 1 至 64，按 DXF 对照组首位。R1–R8 依次对应 DXF 的 P2、P3、P4、P6、P7、P8、P5、P1；新增焊盘 65、66 对应 J2 从下至上的两个孔。从散热片侧看，下边三组从左向右、左边两组从上向下、上边三组从右向左，网线触点均依次为 1、2、3、6、4、5、7、8，对应 A+、A−、B+、B−、C+、C−、D+、D−。底面安装的镜像由 PCB 封装处理。[卖家线序与电源标注](../models/lw-sg802-pinout.jpg)
 
-U1 装配板面至模块底面暂取 8 mm，针尖距板面 1 mm。P5、P1 两组使用底面 2.00 mm 单排交错贴片排母，装配位号分别为 J13、J14，暂用 Samtec SMM-108-02-L-S。焊盘与网络归在 U1.49–56 和 U1.57–64，J13、J14 记录装配位置和料号。其余排母暂取钻孔 0.90 mm、焊盘直径 1.45 mm，四角为 3.2 mm 非金属化孔。首件核对端子尾脚、胶座高度及有效插深。[Samtec 排母图纸](https://suddendocs.samtec.com/prints/smm-1xx-xx-xx-s-xx-x-xx-xx-mkt.pdf)
+U1 和 lw-sg802 的板面间距取 **8.0 mm**，使用 M3 铜柱。若模块公针胶座高 2.0 mm、外露裸针长 5.0 mm，针尖距模块板面 7.0 mm。J13／J14 的插深约 3.60 mm，J15–J21 的插深约 3.30 mm。实物裸针为 3.5–4.0 mm 且胶座同为 2.0 mm 时，配 **7.0 mm** 铜柱，名义插深分别为 3.10–3.60 mm 和 2.80–3.30 mm。首件从模块 PCB 的配合面量到针尖，再核对排母可用插深。
 
-载板 3D 视图包括 J8–J14，以及 U1 的七组直插排母。J15–J20 按 U1.1–48 的六排通孔放置，参考 Samtec SMM-108-01-L-S。底面两针供电排母 J21 参考 Samtec SMM-102-01-L-S，使用 U1.65（BUS_12V）和 U1.66（GND）的现有通孔，间距为 2.00 mm。BOM 料号以实物插合验证为准。SG802 整板 STEP 单独用于叠板装配。连接器 STEP 存放在 [models](../models/)，PCB 通过嘉立创 EDA 本地库加载。换机时，从该目录导入所需模型，再用 3D 模型管理器更新绑定。
+载板 3D 视图包括 J2–J21 和三个底面电源器件。J13／J14 分别装在 U1.49–56 和 U1.57–64，采用宇熙精密 **F243-1108A0CMUB2（C20071211）**，2.00 mm 节距，Type 2 交错立贴，塑高 4.30 mm，板上总高 4.60 mm。两个排母的针轴均在 X=65.4304 mm，焊盘为 2.00 × 0.89 mm、外跨 5.40 mm。J15–J20 采用韩下 **HX PM2.0-1x8P ZC（C22438140）**，J21 采用韩下 **HX PM2.0-1x2P ZC（C22465712）**，两型塑高均为 4.30 mm。J15–J20 共用 U1.1–48 的通孔，J21 共用 U1.65／U1.66 的 Ø0.90 mm 通孔。交换模块电源经 J21 供电，单触点额定电流为 1.5 A。连接器本地 STEP 存放在 [models](../models/)，换机时由嘉立创 EDA 的 3D 模型管理器加载。[C20071211](https://item.szlcsc.com/21399564.html) · [C22438140](https://item.szlcsc.com/24075287.html) · [C22465712](https://item.szlcsc.com/24161947.html)
 
 ## Carrier Electronics
 
 [Coreboard 原理图](sch/Module/Coreboard.esch2) · [845 接口定义](../integrated-backplane/README.md#mci-845-core-board)
 
-顶面 J2–J7 分别对应槽 0–5，按两列三排放置。每槽分配四对千兆以太网 MDI。槽 0–5 依次接交换模块的六组通孔排针 P8、P7、P4、P6、P3、P2。模块 J2 靠右下角安装孔的一针为正极（U1.65），相邻一针为负极（U1.66）。按卖家标注的 5–12 V 输入范围，U1.65 接 BUS_12V，U1.66 接 GND，输入端电压应保持在模块额定范围内。
+顶面 J2–J7 分别对应槽 0–5，使用深圳创典 **SATA 7+15F 直立式 SMT 6.5H 短体**，淘宝按该规格采购。22 个主焊盘为 0.63 × 3.20 mm，中心沿用原接口。两侧固定耳焊盘为 2.44 × 2.72 mm，中心距 43.86 mm。左右实钻 NPTH 孔径分别为 Ø1.40／1.00 mm，孔距 37.80 mm。按载板顶视，J2–J4 的孔 X=7.35／45.15 mm，J5–J7 的孔 X=59.35／97.15 mm，Y 依次为 57.225／37.225／17.225 mm。胶体高 6.50 mm，外廓 45.30 × 4.20 mm，针脚朝 −Y 一侧。每槽四对 MDI，槽 0–5 依次接交换模块的通孔排针 P8、P7、P4、P6、P3、P2。模块电源正极 U1.65 接 BUS_12V，负极 U1.66 接 GND。[SATA STEP](../models/module-chuangdian-sata-7p15f-6p5h-short.step)
 
-右侧底面两个千兆 RJ45 网口分别由左侧同高度的贴片排针引出。J9 接 P1（U1.57–64），J10 接 P5（U1.49–56）。每组八脚按 1、2、3、6、4、5、7、8 接 RJ45 触点。插座为 Molex 0855035001，插口朝右。交换模块已集成网络变压器，首件验证千兆协商。[插座图纸](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/855/85503/855035001_sd.pdf)
+底面 J9／J10 采用康信达 **DS1128-05-S8B8P（C86577）**，为无屏蔽、无灯、无内置变压器的千兆 RJ45 接口机械件，外壳 20.64 × 15.15 × 13.40 mm，插口朝 +X 并与 X=104 mm 板边齐平，中心线分别为 Y=26.00／46.00 mm，中心距 20.00 mm。信号孔径 Ø0.90 mm，交错行距 2.54 mm。两个 Ø3.25 mm NPTH 定位孔位于 X=93.45 mm，孔距 11.43 mm。J9 接 P1，J10 接 P5，每组按 1、2、3、6、4、5、7、8 接 RJ45 触点。千兆 PHY 及变压器在交换模块上，首件验证协商。[C86577](https://item.szlcsc.com/87754.html) · [CONNFLY 图纸](https://datasheet.lcsc.com/datasheet/pdf/db5c499c24715ee4e5029ee14a977c5c.pdf?productCode=C86577)
 
-载板入口按 12 V／10 A 设计。J8 为 GlobTek JACK-L-PC-10A-RA(R) 右插式圆形 DC 座（嘉立创料号 C3095430），配套插头为 5.5 × 2.5 mm，插头及线束均按 10 A 选用。1 脚中心正极接 BUS_12V，2 脚外套接 GND，两个电源焊盘分别与对应铜面直连。J8.1 在 L4 使用局部扩散铜区，经八个 Ø0.40／0.75 mm 过孔接入 L3 主电源面。扩散铜区向左延伸，直接接到底面的 D1、C1、C2 正端。J8.4–J8.7 按机械槽脚保留，首件测量各槽脚与 J8.2 的导通。六槽、交换模块和风扇同时启动及满载时，复核入口温升和最远槽压降。[嘉立创器件料库](https://jlcpcb.com/partdetail/GlobTek_Inc-JACK_L_PC_10A_RA_R/C3095430) · [GlobTek 图纸与温升数据](https://www.globtek.com/pdf/manual-datasheets/JACK-L-PC-10A-RA%28R%29.pdf)
+载板入口为 **12 V／10 A**。J8 采用星坤 **DC-042Z-10A-2.5（C706901）**，插座额定 20 V／10 A，配套插头为 5.5 × 2.5 mm。按载板针号，J8.1 引出中心正极 BUS_12V，对应厂家 3# 的 Ø1.40 mm 镀通圆孔。中心负极 J8.2 和四个外壳槽脚 J8.4–J8.7 均直连 GND。定位孔为 Ø1.70 mm NPTH。J8.1 的 L4 扩散铜区直接连接左侧三颗电源器件，并通过八颗 Ø0.40／0.75 mm 过孔接入 L3 主电源面。插头及线束按 10 A 选用，整机满载时核对入口温升及最远槽压降。[C706901](https://item.szlcsc.com/744023.html) · [星坤图纸](https://datasheet.lcsc.com/datasheet/pdf/421cf87f4b6489188b9f651e96013262.pdf?productCode=C706901)
 
 左上角顶面 J12 为 12 V 风扇端子，采用 JST XH 2P、2.50 mm 直插座 B2B-XH-A(LF)(SN)（嘉立创料号 C158012）。1 脚接 BUS_12V，2 脚接 GND。风扇上电即转，输入电流核算包含风扇的启动电流。J12.1／J12.2 和 J21 对应的 U1.65／U1.66 采用 0.40 mm 花焊盘连接到各自的电源或地铜面，便于手焊。J12 焊盘及孔位来自 **JLCEDA/EasyEDA Official Library**。[嘉立创器件料库](https://jlcpcb.com/partdetail/Jst_SalesAmerica-B2B_XH_A_LF_SN/C158012) · [嘉立创 EDA](https://lceda.cn/) · [EasyEDA](https://easyeda.com/)
 
-右上角底面 J11 为 1.27 mm、2×10 双排管理接口（FTS-110-01-L-D），排针朝向板下的 ZERO 3W。J11 中心位于上方两孔投影的中点（X=89.05、Y=62.90 mm）。1–6 脚依次为槽 0–5 的 RESET，7–8 脚接 GND，9/10 至 19/20 依次为槽 0–5 的核心板 TX/RX。复位采用开漏拉低。12 条 UART 从槽口焊盘上方的引出孔进入 L2，槽 0 的 TX/RX 以及槽 1 的 RX 从 J5 下方通过。槽 1 RX 在 (80.34, 51.80) mm 附近换到 L1，绕开内层焊盘后接入 J11.12。六条 RESET 主要在 L3。S5_RESET 在 X≈94 mm 处使用一段 10.5 mm 的 L1 跨接，为 J5 的四个 BUS_12V 过孔保留进入 L3 主铜面的通道。18 个 UART 和 RESET 槽口引出孔均为 Ø0.30／0.60 mm。外置 ZERO 3W 由 USB-C 独立供电，通过 20 芯管理线束接入 J11。ZERO 3W 的 2×20 GPIO 针距为 2.54 mm，线束两端按各自针距选配。UART 扩展或选通方式、逻辑电平及线束针表待定。[Samtec FTS](https://suddendocs.samtec.com/catalog_english/fts.pdf) · [ZERO 3W v1.11 尺寸图](https://docs.radxa.com/en/zero/zero3/download)
+J11 采用兴飞 **PZ254V-12-20P（C492427）**，为 **2.54 mm 双排 2×10 直插公针**。载板顶视中心为 (83.430, 64.420) mm，旋转 **0°**。胶体贴载板底面，插针朝 −Z，焊点在顶面。胶体高 2.50 mm，配合针长 6.00 mm，底面总高 8.50 mm，焊脚长 3.00 mm。镀通孔为 Ø1.00 mm，焊盘为 Ø1.60 mm，Pin 1 为 1.60 × 1.60 mm 方盘，中心在 (72.000, 65.690) mm。1–6 脚依次为槽 0–5 RESET，7–8 脚为 GND，9/10 至 19/20 脚依次为槽 0–5 的核心板 TX/RX。RESET 为开漏拉低，主干走 L3，UART 主干走 L2，两组信号从对应内层接入 J11 镀通孔。ZERO 3W 由 USB-C 独立供电，按信号针表用 2.54 mm 母对母杜邦线连接。[C492427](https://item.szlcsc.com/502983.html) · [兴飞规格](https://www.xfconn.com/Product/1761.html)
 
-排母和管理排针的焊盘依据 Samtec 推荐图。[SMM](https://suddendocs.samtec.com/prints/smm-1xx-xx-xx-x-xx-xx-x-xx-footprint.pdf) · [FTS](https://suddendocs.samtec.com/prints/fts-dth.pdf)
+J11 的 STEP 按兴飞排针的胶体、配合针和焊脚尺寸建立，并以载板底面为安装基准。按 1.647 mm 的载板 STEP 厚度，顶面焊脚露出约 1.35 mm。J8 和 J9／J10 的本地模型以嘉立创库模型为基准，安装面与载板底面 Z=0 mm 对齐，J21 的模型按 4.30 mm 塑高及 2.00 mm 针距建立。[J11 STEP](../models/module-xfcn-c492427.step)
 
 ## Stackup and Routing
 
 四层采用 **JLC04161H-7628**，标称板厚 1.6 mm。外层铜厚 35 µm，内层铜厚 15.2 µm，上下 7628 半固化片各 0.2104 mm（Dk 4.4），芯板介质 1.065 mm（Dk 4.6）。L2 铺 GND 并布 UART，L3 铺 BUS_12V 并布 RESET 主干，顶底层铺 GND。[嘉立创叠层](https://jlcpcb.com/impedance)
 
-32 对 MDI 采用 0.19 mm 线宽。100 Ω 目标截面采用 0.16 mm 对内边距和至少 0.55 mm 共面地边距。按 7628 介质、阻焊和梯形蚀刻进行二维奇模计算，名义差分阻抗约 99 Ω。S0–S5 的 24 对信号走 L1，其中心线投影与 L2 UART 走线零交叉。P1／P5 的八对信号从 L4 引出，C 对分别经 X≈79.7／82.6 mm 的成对过孔换到 L1。两条跨桥的并行段均取 0.16 mm 对内边距，端部按过孔和 RJ45 焊盘节距扇出。J9 参考面由 (89.10, 31.68) 和 (82.95, 24.95) mm 两颗专用 GND 缝合过孔接地，J10 同样以两颗缝合过孔接入 L2 地。两条 C 对跨桥的中心线投影与 L2 UART 零交叉，跨桥主段均以 L2 地铜为参考。S1／S2／S3 主平行段的对间边距为 0.55 mm 以上，焊盘扇出和弯道处按局部空间过渡。J6／J7 的入口回绕采用更宽的 45° 折线。投产阻抗复核应使用实际走线截面，分别检查 L4 的电源参考面和 C 对换层处的回流。[嘉立创阻抗计算参数](https://jlcpcb.com/help/article/user-guide-to-the-jlcpcb-impedance-calculator)
+32 对 MDI 的线宽为 0.19 mm，主干对内边距为 0.16 mm，目标共面地边距至少 0.55 mm。按 7628 介质、阻焊和梯形蚀刻进行二维奇模计算，名义差分阻抗约 99 Ω。S0–S5 的 24 对信号走 L1，P1／P5 的八对从 L4 引出，两个 C 对各经一对信号过孔换到 L1 后接回 RJ45 通孔。L1 MDI 对 L2 UART、L4 MDI 对 L3 RESET 的中心线投影零交叉。J9、J10 下方各新增两颗 GND 缝合过孔，C 对跨桥主段参考 L2 地铜。槽位主干的对间边距保持原布局。[嘉立创阻抗计算参数](https://jlcpcb.com/help/article/user-guide-to-the-jlcpcb-impedance-calculator)
 
-重铺铜后，32 对走线的最大对内长度差为 0.249 mm，走线到 NPTH 孔壁的最小距离约为 0.452 mm。顶、底层 GND 铺铜到 MDI 走线的最小间距分别约为 0.614 mm 和 0.668 mm。L1 地铜保留四片，最小连通区域约 12.3 mm²。嘉立创专业版检查结果为 0 飞线、0 DRC 错误、0 ERC 错误。ERC 仍有网格与属性匹配警告。
+重铺铜后，32 对走线的最大对内长度差为 0.249 mm，最小线距 0.154 mm，最小走线到 NPTH 孔壁间距 0.434 mm。L1／L4 最小共面地边距为 0.614／0.681 mm。嘉立创专业版检查为 0 飞线、0 DRC 错误、0 ERC 错误。ERC 有 25 条警告。
 
 ## Hand-Soldered Power Components
 
@@ -44,13 +44,13 @@ D1、C1、C2 集中在 J8 左侧的底面，全部水平放置，按载板顶视
 
 | Reference | Part | Package | Center (mm) | Nearest assembly clearance | ZERO 3W clearance |
 | --- | --- | --- | --- | --- | --- |
-| C2 | Yageo CC0805KRX7R8BB104，C519981，0.1 µF / 25 V，X7R | 0805 | (85.10, 13.35) | 3.31 mm，J9 外壳 | 13.87 mm |
-| D1 | MDD SMBJ13A，C364295 | SMB | (85.10, 8.80) | 2.00 mm，Ø6 mm 铜柱包络 | 10.88 mm |
-| C1 | KEMET C1210C226K3RAC7210，C1864341，22 µF / 25 V | 1210 | (85.10, 4.50) | 2.75 mm，Ø6 mm 铜柱包络 | 10.72 mm |
+| C2 | Yageo CC0805KRX7R8BB104，C519981，0.1 µF / 25 V，X7R | 0805 | (85.10, 13.35) | 4.45 mm，J9 外壳 | 20.30 mm |
+| D1 | 时科 SMBJ13A，C5344642 | SMB | (85.10, 8.80) | 2.00 mm，J8 | 18.42 mm |
+| C1 | 国巨 CC1210KKX7R8BB226，C5341638，22 µF / 25 V | 1210 | (85.10, 4.50) | 3.22 mm，下铜柱 | 18.13 mm |
 
-净空取器件最大包络到 J8／J9／J10、六块 845 核心板、lw-sg802、ZERO 3W 和铜柱包络的最小距离。D1 外轮廓距右下铜柱孔心 **5.00 mm**，三颗器件的焊盘距 J8 外壳至少 **2.52 mm**。C2 的最上焊盘边缘为 Y=14.03 mm。
+净空按 3D 模型计算。J8 与 C2、D1、C1 保持至少 2.00 mm，右下 Ø5.5 mm 铜柱与三颗器件的最小净空为 2.20 mm。C2 的最上焊盘边缘为 Y=14.03 mm。
 
-C2 为入口高频退耦，C1 为储能焊位。SMBJ13A 的反向工作电压为 13 V。实测热插拔时 U1.65 的峰值和持续时间，并按 12 V 偏压下的有效电容评估 C1。[MDD TVS](https://www.mdddiodes.com/product/tvs-diode-smb-do-214aa-series-smbj13a/) · [KEMET 1210](https://search.kemet.com/component-documentation/download/specsheet/C1210C226K3RAC7210) · [Yageo 0805](https://yageogroup.com/download/specsheet/CC0805KRX7R8BB104)
+C2 为入口高频退耦，C1 为储能焊位。SMBJ13A 的反向工作电压为 13 V。实测热插拔时 U1.65 的峰值和持续时间，并按 12 V 偏压下的有效电容评估 C1。[C5344642](https://item.szlcsc.com/6122070.html) · [C5341638](https://item.szlcsc.com/6114193.html) · [Yageo 0805](https://yageogroup.com/download/specsheet/CC0805KRX7R8BB104)
 
 ## Bill of Materials
 
@@ -58,9 +58,9 @@ C2 为入口高频退耦，C1 为储能焊位。SMBJ13A 的反向工作电压为
 
 ## Stacked Assembly
 
-顶面布置六个 SATA 槽，底面左侧为 lw-sg802。J11 在右上角底面沿上板边横放，中心为 (89.05, 62.90) mm。右板边三个插口朝外，J8、J9、J10 的中心线分别为 Y=8、26、46 mm。J8 的插口面靠右板边 X=104 mm。[FFSD-10 装配图](https://suddendocs.samtec.com/prints/ffsd-xx-x-xx.xx-01-x-x-xxx-mkt.pdf)
+顶面布置六个 SATA 座，底面左侧为 lw-sg802。J11 胶体距顶板边 1.08 mm、距右上 Ø5.50 mm 铜柱 1.62 mm、距 lw-sg802 的 X 向包络 2.71 mm、距其 MH2 铜柱 2.83 mm。J11 到 J5 固定耳沿 Y 留 3.97 mm，距 J5 上的核心板模型 6.56 mm，距 J10 外壳 8.34 mm。J10 的定位卡脚距 J5／J6 SATA 壳体分别为 0.706／0.707 mm。先装焊 J11，再装 J5 或插入核心板，以便检查焊点。右板边三个插口朝外，J8、J9、J10 的插口中心线分别为 Y=8.00、26.00、46.00 mm。
 
-ZERO 3W 竖放在载板右侧下方，板框在载板顶视图中的投影为 X=74–104、Y=1.5–66.5 mm。载板底面到 ZERO 3W 朝内板面的间距先取 18 mm，ZERO 3W 元件面朝外。文档层标出 ZERO 3W 板框和孔位投影。载板用左侧两颗铜柱固定 ZERO 3W，两个 Ø2.8 mm 非金属化孔的坐标为（77.60，5.05）与（77.60，62.90）mm。右侧孔位保留为定位参考。装配时复核 J11 线束弯折、插头尾套、DC 插拔支撑和 USB-C 出线空间。[ZERO 3W STEP](../models/radxa-zero-3w-v1.11.step) · [Radxa 硬件资料](https://docs.radxa.com/en/zero/zero3/download)
+ZERO 3W 竖放在载板右侧下方，投影为 X=74–104、Y=3–68 mm，元件面朝外。对角孔心为 ZERO_BOT (77.60000, 6.55000) mm 和 ZERO_TOP (100.50007, 64.39993) mm，均为 Ø2.80 mm NPTH。使用外接圆 Ø5.50 mm 的 M2.5 铜柱，配合板面间距取 **25 mm**。14 mm 杜邦母头插至胶体后距载板底面 16.50 mm，线束在母头后 4 mm 内向板顶边一侧转出。母头、线束弯折包络和 J10 距 ZERO 3W 的模型净空分别为 5.42、1.61、8.10 mm。[ZERO 3W STEP](../models/radxa-zero-3w-v1.11.step) · [Radxa 硬件资料](https://docs.radxa.com/en/zero/zero3/download)
 
 ## lw-sg802
 
